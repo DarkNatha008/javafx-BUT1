@@ -43,9 +43,13 @@ public class TP2App extends Application {
 
   /** Prépare la fenêtre pour demander confirmation avant fermeture */
   private void prepareFermeture(Stage stage) {
-    stage.setOnCloseRequest(event -> {
-      //TODO confirmer ou consommer l'événement
-    });
+    stage.setOnCloseRequest(event_close -> {
+    	Alert alert_close_confirmations = new Alert(AlertType.CONFIRMATION, "Voulez-vous vraiment fermer ?", ButtonType.YES, ButtonType.NO);
+    	alert_close_confirmations.setTitle("Demande de confirmation");
+    	if(alert_close_confirmations.showAndWait().orElse(ButtonType.NO)==ButtonType.NO) {
+    		event_close.consume();
+    	}
+    	});
   }
 
   /** Prépare les actions des boutons */
