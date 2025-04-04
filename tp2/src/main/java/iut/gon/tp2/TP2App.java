@@ -52,7 +52,8 @@ public class TP2App extends Application {
   private void prepareBoutons() {
     ajouteTout.setOnAction(this::onAjouteTout);
     retireTout.setOnAction(this::onRetireTout);
-    // TODO actions des deux boutons centraux
+    versGauche.setOnAction(this::versGauche);
+    versDroite.setOnAction(this::versDroite);
   }
 
   /** Ajoute tous les éléments de gauche dans la liste de droite
@@ -71,8 +72,42 @@ public class TP2App extends Application {
 	 droite.getItems().clear();
 	 ajouteTout.setDisable(false);
 	 retireTout.setDisable(true);
-
   }
+  
+  
+  private void versGauche(ActionEvent actionEvent) {
+	  int index = droite.getSelectionModel().getSelectedIndex();
+		if(index!=-1) {
+			gauche.getItems().add(droite.getItems().get(index));
+			droite.getItems().remove(index);
+			
+		}
+		droite.getSelectionModel().clearSelection();
+		if(droite.getItems().isEmpty()) {
+			retireTout.setDisable(true);
+		}
+		if(gauche.getItems().isEmpty()!=true) {
+			ajouteTout.setDisable(false);
+		}
+	  }
+  
+
+  private void versDroite(ActionEvent actionEvent) {
+	int index = gauche.getSelectionModel().getSelectedIndex();
+	if(index!=-1) {
+		droite.getItems().add(gauche.getItems().get(index));
+		gauche.getItems().remove(index);
+		
+	}
+	gauche.getSelectionModel().clearSelection();
+	if(gauche.getItems().isEmpty()) {
+		ajouteTout.setDisable(true);
+	}
+	if(droite.getItems().isEmpty()!=true) {
+		retireTout.setDisable(false);
+	}
+  }
+
 
   /** Prépare les menus et leurs événements */
   private void prepareMenus(MenuBar menus) {
