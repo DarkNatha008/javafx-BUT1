@@ -70,7 +70,13 @@ public class TP2App extends Application {
 
   /** Prépare les menus et leurs événements */
   private void prepareMenus(MenuBar menus) {
-    //TODO Remplir la barre de menus
+    Menu menu_fich = new Menu("_Fichiers");
+    Menu menu_aide = new Menu("_Aide");
+    menus.getMenus().addAll(menu_fich, menu_aide);
+    MenuItem menu_item_quit = new MenuItem("Quitter");
+    MenuItem menu_item_about = new MenuItem("À propos");
+    menu_fich.getItems().add(menu_item_quit);
+    menu_aide.getItems().add(menu_item_about);
   }
 
   /**
