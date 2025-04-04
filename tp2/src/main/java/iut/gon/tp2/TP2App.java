@@ -95,7 +95,11 @@ public class TP2App extends Application {
    Active le bouton "Ajouter tout"
    */
   private void prepareListe() {
-    //TODO active le bouton "Ajouter tout"
+    String str_list_1 = "HOI IV";
+    String str_list_2 = "EU IV";
+    String str_list_3 = "CK III";
+    gauche.getItems().addAll(str_list_1,str_list_2,str_list_3);
+    ajouteTout.setDisable(false);
   }
 
   private void extraitIds(Scene scene) {
