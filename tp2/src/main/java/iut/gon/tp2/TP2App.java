@@ -8,6 +8,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
@@ -77,6 +78,16 @@ public class TP2App extends Application {
     MenuItem menu_item_about = new MenuItem("À propos");
     menu_fich.getItems().add(menu_item_quit);
     menu_aide.getItems().add(menu_item_about);
+    menu_item_quit.setOnAction((event_quit) -> {
+    	Platform.exit();
+    });
+    menu_item_about.setOnAction((event_about) -> {
+    	Alert alert_about = new Alert(AlertType.NONE, "Fait par...vous !", ButtonType.CLOSE);
+    	alert_about.setTitle("À propos");
+    	alert_about.show();
+    	
+    });
+    
   }
 
   /**
