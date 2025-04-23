@@ -12,6 +12,10 @@ import javafx.scene.layout.GridPane;
 public class GrilleController implements Initializable {
 	Label labelArray[][]= new Label[3][3];
 	private @FXML GridPane grille;
+	private GrilleModel grillemodel;
+	public GrilleController(GrilleModel grillemodel_) {
+		this.grillemodel=grillemodel_;
+	}
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
@@ -26,7 +30,7 @@ public class GrilleController implements Initializable {
 				lab.setAlignment(Pos.CENTER);
 				labelArray[i][j]=lab;
 				grille.add(lab, j, i);
-				labelArray[i][j].setText(String.format("L%dC%d", i, j));
+				labelArray[i][j].setText(grillemodel.getCase(j, i));
 			}
 		}
 	}
