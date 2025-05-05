@@ -24,8 +24,6 @@ public class GrilleController implements Initializable {
 		for(int i = 0; i<3; i++) {
 			for(int j = 0; j<3; j++) {
 				Label lab = new Label();
-				grillemodel.getSimpleStringProperty(i, j).addListener( (obs, precedente, nouvelle) ->
-				System.out.printf("V4 passe de %s à %s\n", precedente, nouvelle) );
 				lab.setOnMouseClicked(event_bonjour -> {
 				lab.setText("Bonjour");
 				
@@ -34,8 +32,9 @@ public class GrilleController implements Initializable {
 				lab.setAlignment(Pos.CENTER);
 				labelArray[i][j]=lab;
 				grille.add(lab, j, i);
-				labelArray[i][j].setText(grillemodel.getCase(j, i));
-			}
+				//labelArray[i][j].setText(grillemodel.getCase(j, i));
+				lab.textProperty().bind(grillemodel.getSimpleStringProperty(i, j));
+				}
 		}
 	}
 }
