@@ -13,10 +13,13 @@ public class Morpion extends Application {
   public void start(Stage stage) throws IOException {
     FXMLLoader fxmlLoader = new FXMLLoader(Morpion.class.getResource("grille.fxml"));
 
-    GrilleController controller = new GrilleController();
+    Scores scores = new Scores();
+    GrilleController controller = new GrilleController(scores);
+    
     fxmlLoader.setController(controller);
     Scene scene = new Scene(fxmlLoader.load(), 800, 600);
 
+    
     stage.setTitle("Morpion!");
     stage.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
       switch (event.getText()) {
@@ -33,6 +36,7 @@ public class Morpion extends Application {
     });
     stage.setScene(scene);
     stage.show();
+    
   }
 
   public static void main(String[] args) {

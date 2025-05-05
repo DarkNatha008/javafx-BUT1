@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextInputDialog;
@@ -25,6 +26,11 @@ public class GrilleController implements Initializable {
 
   public GrilleController() {
     this.modele =  new GrilleModel();
+  }
+  
+  public GrilleController(Scores scores) {
+	  this.modele =  new GrilleModel();
+	  this.table=scores;
   }
 
   private @FXML GridPane grille;
@@ -79,8 +85,13 @@ public class GrilleController implements Initializable {
     modele.nouvellePartie();
   }
   @FXML
-  public void onMenuTable(ActionEvent evt) {
-    //TODO appeler la table des scores
+  public void onMenuTable(ActionEvent evt) throws IOException {
+    FXMLLoader fxmlLoadTable = new FXMLLoader(Scores.class.getResource("table.fxml"));
+    Parent fxmlLoad = fxmlLoadTable.load();
+    TableController tableController = fxmlLoadTable.getController();
+    tableController.setScores(table);
+    grille.getScene().setRoot(fxmlLoad);
+    
   }
 
   @FXML
