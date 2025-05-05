@@ -75,9 +75,24 @@ public class GrilleController implements Initializable {
   }
 
   private void onGagne(String joueur) {
-    //TODO demander le nom du joueur
-    //TODO modifier scores
-    //TODO appeler la table des scores
+    if(joueur != null) {
+    	TextInputDialog dialog = new TextInputDialog();
+    	dialog.setTitle("Qui a gagné ?");
+    	dialog.setHeaderText("Entrez le nom du gagnant :");
+    	String res = dialog.showAndWait().get();
+    	
+    	
+    	table.ajouteVictoire(res);
+    } else {
+    	table.ajouteNulle();
+    }
+    ActionEvent evt = null;
+    try {
+		onMenuTable(evt);
+	} catch (IOException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
   }
 
   @FXML
