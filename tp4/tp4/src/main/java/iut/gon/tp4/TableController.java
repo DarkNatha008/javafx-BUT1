@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyEvent;
 
 import java.io.IOException;
 import java.net.URL;
@@ -26,7 +27,10 @@ public class TableController {
 	  fxmlLoadGrille.setController(grilleController);
 	  Parent fxmlLoad = fxmlLoadGrille.load();
 	  
+	  
 	  table.getScene().setRoot(fxmlLoad);
+	  
+	  
   }
 
   public void onReinit(ActionEvent event) {

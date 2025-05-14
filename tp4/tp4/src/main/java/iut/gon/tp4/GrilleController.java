@@ -20,7 +20,7 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class GrilleController implements Initializable {
-
+  private @FXML MenusController menusController;
   private GrilleModel modele;
   private Scores table;
 
@@ -31,6 +31,7 @@ public class GrilleController implements Initializable {
   public GrilleController(Scores scores) {
 	  this.modele =  new GrilleModel();
 	  this.table=scores;
+	  this.menusController=new MenusController();
   }
 
   private @FXML GridPane grille;
@@ -42,6 +43,7 @@ public class GrilleController implements Initializable {
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
+	  menusController.setParams(modele, table, grille);
     grille.setStyle("-fx-background-color: seashell");
     for (int l=0; l<3; ++l)
       for (int c=0; c<3; ++c) {
@@ -88,29 +90,12 @@ public class GrilleController implements Initializable {
     }
     ActionEvent evt = null;
     try {
-		onMenuTable(evt);
+		menusController.onMenuTable(evt);
 	} catch (IOException e) {
 		// TODO Auto-generated catch block
 		e.printStackTrace();
 	}
   }
 
-  @FXML
-  public void onMenuNouvelle(ActionEvent evt) {
-    modele.nouvellePartie();
-  }
-  @FXML
-  public void onMenuTable(ActionEvent evt) throws IOException {
-    FXMLLoader fxmlLoadTable = new FXMLLoader(Scores.class.getResource("table.fxml"));
-    Parent fxmlLoad = fxmlLoadTable.load();
-    TableController tableController = fxmlLoadTable.getController();
-    tableController.setScores(table);
-    grille.getScene().setRoot(fxmlLoad);
-    
-  }
-
-  @FXML
-  public void onMenuQuitter(ActionEvent evt) {
-    Platform.exit();
-  }
+  
 }
