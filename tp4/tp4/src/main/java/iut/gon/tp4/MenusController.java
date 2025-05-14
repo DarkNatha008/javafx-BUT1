@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -22,6 +23,7 @@ public class MenusController {
 	private GrilleModel modele;
 	private Scores table;
 	private GridPane grille;
+	
 	@FXML
 	  public void onMenuNouvelle(ActionEvent evt) {
 	    modele.nouvellePartie();
@@ -32,6 +34,8 @@ public class MenusController {
 	    Parent fxmlLoad = fxmlLoadTable.load();
 	    TableController tableController = fxmlLoadTable.getController();
 	    tableController.setScores(table);
+	    Rooter r = new Rooter();
+	    r.setGrilleRootStatic(grille.getParent());
 	    grille.getScene().setRoot(fxmlLoad);
 	    
 	  }

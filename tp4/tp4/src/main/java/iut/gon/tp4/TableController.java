@@ -17,18 +17,22 @@ import java.util.ResourceBundle;
 public class TableController {
   public Label nbNulles;
   private Scores scores;
-
+  private @FXML MenusController menusController;
+  
   @FXML public TableView<Scores.Entree> table;
 
 
   public void onFermer(ActionEvent event) throws IOException {
-	  FXMLLoader fxmlLoadGrille = new FXMLLoader(Scores.class.getResource("grille.fxml"));
+	  /*FXMLLoader fxmlLoadGrille = new FXMLLoader(Scores.class.getResource("grille.fxml"));
 	  GrilleController grilleController = new GrilleController(scores);
 	  fxmlLoadGrille.setController(grilleController);
 	  Parent fxmlLoad = fxmlLoadGrille.load();
 	  
-	  
-	  table.getScene().setRoot(fxmlLoad);
+	  System.out.println(table.getScene().getRoot().getClass());
+	  table.getScene().getRoot()
+	  table.getScene().setRoot(fxmlLoad);*/
+	  Rooter r = new Rooter();
+	  table.getScene().setRoot(r.getGrilleRootStatic());
 	  
 	  
   }
