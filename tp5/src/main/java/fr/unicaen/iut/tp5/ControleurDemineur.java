@@ -25,17 +25,18 @@ public class ControleurDemineur implements Initializable {
     	this.modele=new ModeleDemineur(0, 0, 0);
     	nbMarquesTextField.textProperty().bind(modele.nbMarquesProperty().asString());
     	nbInconnuesTextField.textProperty().bind(modele.nbMarquesProperty().asString());
+    	
     	difficultyRadioMenuItem.getProperties().addListener(initGrille(difficultyRadioMenuItem.getUserData()));
     	
-    	GridPane.clearConstraints(centerGridPane);
-    	int data[]=ModeleDemineur.parseUserData(difficultyRadioMenuItem.getUserData().toString());
-    	this.modele=new ModeleDemineur(data[0],data[1], data[2]);
     	
     }
 
 
 	private MapChangeListener<? super Object, ? super Object> initGrille(Object userData) {
-		// TODO Auto-generated method stub
-		return null;
+
+    	GridPane.clearConstraints(centerGridPane);
+    	int data[]=ModeleDemineur.parseUserData(difficultyRadioMenuItem.getUserData().toString());
+    	this.modele=new ModeleDemineur(data[0],data[1], data[2]);
+		return ;
 	}
 }
