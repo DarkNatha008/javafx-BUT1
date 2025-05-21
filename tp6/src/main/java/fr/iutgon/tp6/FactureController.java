@@ -75,10 +75,19 @@ public class FactureController implements Initializable {
 		@Override
 		public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
 			// TODO Auto-generated method stub
-			return param.getValue().produitProperty().get().prixProperty();
+			return param.getValue().totalHTProperty();
 		}
 		
   });
+    this.totalTTC.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>(){
+
+		@Override
+		public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
+			// TODO Auto-generated method stub
+			return param.getValue().totalTTCProperty();
+		}
+		
+});
     
   }
 }
