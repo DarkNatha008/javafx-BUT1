@@ -14,6 +14,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.ChoiceBoxTableCell;
@@ -52,5 +53,14 @@ public class FactureController implements Initializable {
 	Random rand = new Random();
     Ligne ligne = new Ligne(rand.nextInt(), new Produit("Bijou", 123.45f, 1.33f));
     this.table.getItems().add(ligne);
+    qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
+    this.produit.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne, Produit>, ObservableValue<Produit>>(){
+		@Override
+		public ObservableValue<Produit> call(CellDataFeatures<Ligne, Produit> param) {
+			// TODO Auto-generated method stub
+			return param.getValue().produitProperty();
+		}	
+  });
+    
   }
 }
