@@ -1,18 +1,18 @@
 package fr.iutgon.tp6;
 
+import java.net.URL;
+import java.util.List;
+import java.util.Random;
+import java.util.ResourceBundle;
+
 import fr.iutgon.tp6.modele.FabriqueProduits;
 import fr.iutgon.tp6.modele.Ligne;
 import fr.iutgon.tp6.modele.Produit;
 import javafx.beans.binding.Bindings;
-import javafx.beans.binding.NumberExpression;
-import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.css.PseudoClass;
 import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
-import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.TableView;
@@ -24,70 +24,103 @@ import javafx.util.Callback;
 import javafx.util.StringConverter;
 import javafx.util.converter.IntegerStringConverter;
 
-import java.net.URL;
-import java.util.Random;
-import java.util.ResourceBundle;
-
 public class FactureController implements Initializable {
-  public TableView<Ligne> table;
-  public TableColumn<Ligne, Integer> qte;
-  public TableColumn<Ligne, Produit> produit;
-  public TableColumn<Ligne, Number> prixUnitaire;
-  public TableColumn<Ligne, Number> totalHT;
-  public TableColumn<Ligne, Number> totalTTC;
-  public TextField sommeFacture;
+	public TableView<Ligne> table;
+	public TableColumn<Ligne, Integer> qte;
+	public TableColumn<Ligne, Produit> produit;
+	public TableColumn<Ligne, Number> prixUnitaire;
+	public TableColumn<Ligne, Number> totalHT;
+	public TableColumn<Ligne, Number> totalTTC;
+	public TextField sommeFacture;
 
-  /**
-   Called to initialize a controller after its root element has been completely processed.
+	/**
+	 * Called to initialize a controller after its root element has been completely
+	 * processed.
+	 * 
+	 * @param location  The location used to resolve relative paths for the root
+	 *                  object, or {@code null} if the location is not known.
+	 * @param resources The resources used to localize the root object, or
+	 *                  {@code null} if
+	 */
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		qte.setCellFactory(TextFieldTableCell.forTableColumn(new IntegerStringConverter()));
+		this.produit.setCellValueFactory(
+				new Callback<TableColumn.CellDataFeatures<Ligne, Produit>, ObservableValue<Produit>>() {
+					@Override
+					public ObservableValue<Produit> call(CellDataFeatures<Ligne, Produit> param) {
+						// TODO Auto-generated method stub
+						return param.getValue().produitProperty();
+					}
+				});
+		this.prixUnitaire.setCellValueFactory(
+				new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>() {
 
-   @param location  The location used to resolve relative paths for the root object, or
-   {@code null} if the location is not known.
-   @param resources The resources used to localize the root object, or {@code null} if
-   */
-  @Override
-  public void initialize(URL location, ResourceBundle resources) {
-    //TODO préparer la table
-  }
-  
-  public void onAjouter(ActionEvent actionEvent) {
-	Random rand = new Random();
-    Ligne ligne = new Ligne(rand.nextInt(), new Produit("Bijou", 123.45f, 1.33f));
-    this.table.getItems().add(ligne);
-    qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
-    this.produit.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne, Produit>, ObservableValue<Produit>>(){
-		@Override
-		public ObservableValue<Produit> call(CellDataFeatures<Ligne, Produit> param) {
-			// TODO Auto-generated method stub
-			return param.getValue().produitProperty();
-		}	
-  });
-    this.prixUnitaire.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>(){
+					@Override
+					public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
+						// TODO Auto-generated method stub
+						return Bindings.select(param.getValue().produitProperty(), "prix");
+						
+					}
 
-		@Override
-		public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
-			// TODO Auto-generated method stub
-			return param.getValue().produitProperty().get().prixProperty();
-		}
+				});
+		this.totalHT.setCellValueFactory(
+				new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>() {
+
+					@Override
+					public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
+						// TODO Auto-generated method stub
+						return param.getValue().totalHTProperty();
+					}
+
+				});
+		this.totalTTC.setCellValueFactory(
+				new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>() {
+
+					@Override
+					public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
+						// TODO Auto-generated method stub
+						return param.getValue().totalTTCProperty();
+					}
+
+				});
+		produit.setCellFactory(ChoiceBoxTableCell.forTableColumn(new StringConverter<Produit>() {
+
+			@Override
+			public String toString(Produit produit) {
+				// TODO Auto-generated method stub
+				return produit.getNom();
+			}
+
+			@Override
+			public Produit fromString(String string) {
+				boolean test = false;
+				int i = 0;
+				
+				List<Produit> list = FabriqueProduits.getProduits();
+				
+				for (Produit p : list) {
+					if (p.getNom() == string) return p;
+				}
+				        
+				while (test != true) {
+					if (list.get(i).getNom() == string) {
+						return list.get(i);
+					}
+					i++;
+				}
+				return null;
+			}
+
+		}, FXCollections.observableArrayList(FabriqueProduits.getProduits())));
+	}
+
+	public void onAjouter(ActionEvent actionEvent) {
+		Random rand = new Random();
+		Ligne ligne = new Ligne(rand.nextInt(), new Produit("Bijou", 123.45f, 1.33f));
+		this.table.getItems().add(ligne);
+		qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
 		
-  });
-    this.totalHT.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>(){
 
-		@Override
-		public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
-			// TODO Auto-generated method stub
-			return param.getValue().totalHTProperty();
-		}
-		
-  });
-    this.totalTTC.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>(){
-
-		@Override
-		public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
-			// TODO Auto-generated method stub
-			return param.getValue().totalTTCProperty();
-		}
-		
-});
-    
-  }
+	}
 }
