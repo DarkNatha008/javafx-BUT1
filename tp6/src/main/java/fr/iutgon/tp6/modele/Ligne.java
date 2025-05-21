@@ -10,14 +10,20 @@ import java.util.Objects;
 /** Représente une ligne de facture */
 public class Ligne {
   private SimpleIntegerProperty qte;
-  private SimpleObjectProperty<Produit> produit;
+  private SimpleObjectProperty<Produit> produit = new SimpleObjectProperty<Produit>();
   private NumberExpression totalHT;
   private NumberExpression totalTTC;
 
   /** Construit une ligne de facture */
   public Ligne(int qte, Produit produit) {
-    //TODO préparer la ligne
+	  SimpleIntegerProperty qte_ = new SimpleIntegerProperty(qte);
+	  this.qte = qte_;
+	  this.produit.setValue(produit);
+	  totalHT = Bindings.multiply(this.qte, Bindings.selectFloat(this.produitProperty(), "prix"));
+	  totalTTC = Bindings.multiply(this.totalHT, Bindings.selectFloat(this.produitProperty(), "tva"));
+	 
   }
+  
 
   @Override
   public boolean equals(Object obj) {
