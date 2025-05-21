@@ -48,7 +48,7 @@ public class FactureController implements Initializable {
   public void initialize(URL location, ResourceBundle resources) {
     //TODO préparer la table
   }
-
+  
   public void onAjouter(ActionEvent actionEvent) {
 	Random rand = new Random();
     Ligne ligne = new Ligne(rand.nextInt(), new Produit("Bijou", 123.45f, 1.33f));
@@ -60,6 +60,24 @@ public class FactureController implements Initializable {
 			// TODO Auto-generated method stub
 			return param.getValue().produitProperty();
 		}	
+  });
+    this.prixUnitaire.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>(){
+
+		@Override
+		public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
+			// TODO Auto-generated method stub
+			return param.getValue().produitProperty().get().prixProperty();
+		}
+		
+  });
+    this.totalHT.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>(){
+
+		@Override
+		public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
+			// TODO Auto-generated method stub
+			return param.getValue().produitProperty().get().prixProperty();
+		}
+		
   });
     
   }
