@@ -10,6 +10,7 @@ import fr.iutgon.tp6.modele.Ligne;
 import fr.iutgon.tp6.modele.Produit;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleFloatProperty;
+import javafx.beans.value.ObservableNumberValue;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -32,8 +33,8 @@ public class FactureController implements Initializable {
 	public TableColumn<Ligne, Number> prixUnitaire;
 	public TableColumn<Ligne, Number> totalHT;
 	public TableColumn<Ligne, Number> totalTTC;
-	SimpleFloatProperty sommeFloatProperty = new SimpleFloatProperty(0f);
-	public TextField sommeFacture;
+	public TextField sommeFacture = new TextField("0");
+	public SimpleFloatProperty somme = new SimpleFloatProperty(0);
 
 	/**
 	 * Called to initialize a controller after its root element has been completely
@@ -119,15 +120,20 @@ public class FactureController implements Initializable {
 
 	public void onAjouter(ActionEvent actionEvent) {
 		Random rand = new Random();
-		Ligne ligne = new Ligne(rand.nextInt(), new Produit("Bijou", 123.45f, 1.33f));
+		Ligne ligne = new Ligne(rand.nextInt(101), new Produit("Bijou", 123.45f, 1.33f));
 		this.table.getItems().add(ligne);
 		qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
-		
-		
-		//sommeFacture.textProperty().bind(sommeFloatProperty.add(ligne.getTotalTTC().floatValue()).asString());
-		System.out.println(sommeFloatProperty.toString());
-		//sommeFacture.textProperty().bind(Bindings.add(ligne.getTotalTTC().floatValue(), sommeFloatProperty).asString());
-		//sommeFacture.textProperty().getValue()
+		System.out.print(somme);
+		if(sommeFacture.textProperty().get() == "") {
+			System.out.print("vide");//somme.setValue(Float.valueOf(sommeFacture.textProperty().get()));
+
+			somme.setValue(0);
+		} else {
+			System.out.print("\n"+sommeFacture.textProperty().get()+"\n");
+			somme.setValue(Float.valueOf(sommeFacture.textProperty().get()));
+		}
+		System.out.print(somme);
+		sommeFacture.textProperty().bind(Bindings.add(ligne.getTotalTTC().floatValue(),somme).asString());
 		
 	}
 }
