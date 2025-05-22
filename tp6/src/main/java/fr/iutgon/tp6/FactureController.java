@@ -9,6 +9,7 @@ import fr.iutgon.tp6.modele.FabriqueProduits;
 import fr.iutgon.tp6.modele.Ligne;
 import fr.iutgon.tp6.modele.Produit;
 import javafx.beans.binding.Bindings;
+import javafx.beans.binding.StringBinding;
 import javafx.beans.property.SimpleFloatProperty;
 import javafx.beans.value.ObservableNumberValue;
 import javafx.beans.value.ObservableValue;
@@ -35,6 +36,7 @@ public class FactureController implements Initializable {
 	public TableColumn<Ligne, Number> totalTTC;
 	public TextField sommeFacture = new TextField("0");
 	public SimpleFloatProperty somme = new SimpleFloatProperty(0);
+	private StringBinding sommeString = Bindings.add(0,somme).asString();
 
 	/**
 	 * Called to initialize a controller after its root element has been completely
@@ -116,6 +118,8 @@ public class FactureController implements Initializable {
 			}
 
 		}, FXCollections.observableArrayList(FabriqueProduits.getProduits())));
+
+		sommeFacture.textProperty().bind(sommeString);
 	}
 
 	public void onAjouter(ActionEvent actionEvent) {
@@ -124,16 +128,13 @@ public class FactureController implements Initializable {
 		this.table.getItems().add(ligne);
 		qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
 		System.out.print(somme);
-		if(sommeFacture.textProperty().get() == "") {
-			System.out.print("vide");//somme.setValue(Float.valueOf(sommeFacture.textProperty().get()));
-
-			somme.setValue(0);
-		} else {
-			System.out.print("\n"+sommeFacture.textProperty().get()+"\n");
-			somme.setValue(Float.valueOf(sommeFacture.textProperty().get()));
-		}
+		
+		System.out.print("\n"+sommeFacture.textProperty().get()+"\n");
+		somme.setValue(Float.valueOf(sommeFacture.textProperty().get()));
+		
 		System.out.print(somme);
-		sommeFacture.textProperty().bind(Bindings.add(ligne.getTotalTTC().floatValue(),somme).asString());
+		System.out.print(ligne.getTotalTTC().floatValue());
+		sommeString = Bindings.add(ligne.getTotalTTC().floatValue(),somme).asString();
 		
 	}
 }
