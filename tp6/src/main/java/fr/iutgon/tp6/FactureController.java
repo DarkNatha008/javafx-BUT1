@@ -34,7 +34,6 @@ public class FactureController implements Initializable {
 	public TableColumn<Ligne, Number> totalHT;
 	public TableColumn<Ligne, Number> totalTTC;
 	public TextField sommeFacture = new TextField("0");
-	public SimpleFloatProperty somme = new SimpleFloatProperty(0);
 	private String sommeString = "";
 
 	/**
@@ -124,14 +123,16 @@ public class FactureController implements Initializable {
 		Ligne ligne = new Ligne(rand.nextInt(101), new Produit("Bijou", 123.45f, 1.33f));
 		this.table.getItems().add(ligne);
 		qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
+
+		SimpleFloatProperty somme = new SimpleFloatProperty(0);
 		System.out.print(somme);
 		if(sommeFacture.textProperty().get() == "") {
-			System.out.print("vide");//somme.setValue(Float.valueOf(sommeFacture.textProperty().get()));
+			System.out.print("vide");
 
 			somme.setValue(0);
 		} else {
 			System.out.print("\n"+sommeFacture.textProperty().get()+"\n");
-			somme.setValue(Float.valueOf(sommeFacture.textProperty().get()));
+			somme.bind(sommeFacture.textProperty().get());
 		}
 		System.out.print(somme);
 		sommeFacture.textProperty().bind(Bindings.add(ligne.getTotalTTC().floatValue(),somme).asString());
