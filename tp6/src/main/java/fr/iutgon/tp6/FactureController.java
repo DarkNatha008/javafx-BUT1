@@ -126,13 +126,14 @@ public class FactureController implements Initializable {
 
 		SimpleFloatProperty somme = new SimpleFloatProperty(0);
 		System.out.print(somme);
-		if(sommeFacture.textProperty().get() == "") {
+		if(sommeFacture.textProperty().get() == "" || sommeFacture.textProperty().get().isEmpty()) {
 			System.out.print("vide");
 
 			somme.setValue(0);
 		} else {
 			System.out.print("\n"+sommeFacture.textProperty().get()+"\n");
-			somme.bind(sommeFacture.textProperty().get());
+			
+			somme.setValue(Float.valueOf(sommeFacture.textProperty().get()));
 		}
 		System.out.print(somme);
 		sommeFacture.textProperty().bind(Bindings.add(ligne.getTotalTTC().floatValue(),somme).asString());
