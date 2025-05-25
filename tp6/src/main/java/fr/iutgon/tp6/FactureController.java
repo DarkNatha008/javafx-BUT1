@@ -13,6 +13,7 @@ import javafx.beans.property.SimpleFloatProperty;
 import javafx.beans.value.ObservableNumberValue;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TableColumn;
@@ -35,6 +36,11 @@ public class FactureController implements Initializable {
 	public TableColumn<Ligne, Number> totalTTC;
 	public TextField sommeFacture = new TextField("0");
 	private String sommeString = "";
+	private SimpleFloatProperty somme = new SimpleFloatProperty();
+	
+
+	private ObservableList<SimpleFloatProperty> valeursPrix = FXCollections.observableArrayList();
+
 
 	/**
 	 * Called to initialize a controller after its root element has been completely
@@ -136,7 +142,8 @@ public class FactureController implements Initializable {
 			somme.setValue(Float.valueOf(sommeFacture.textProperty().get()));
 		}
 		System.out.print(somme);
-		sommeFacture.textProperty().bind(Bindings.add(ligne.getTotalTTC().floatValue(),somme).asString());
 		
+		sommeFacture.textProperty().bind(Bindings.add(ligne.getTotalTTC().floatValue(),somme).asString());
+
 	}
 }
