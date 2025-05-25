@@ -2,12 +2,14 @@ package fr.iutgon.tp6;
 
 import java.text.NumberFormat;
 
+import fr.iutgon.tp6.modele.Ligne;
 import javafx.geometry.Pos;
 import javafx.scene.control.TableCell;
 
-public class TableCell2<Ligne, Float> extends TableCell<Ligne, Float>{
-	public void updateItem(Float item, boolean empty) {
-		super.updateItem(item, empty);
+public class TableCell2 extends TableCell<Ligne, Number> {
+    @Override
+    protected void updateItem(Number item, boolean empty) {
+        super.updateItem(item, empty);
 		
 		if(empty || item==null) {
 			setGraphic(null); setText(null);
