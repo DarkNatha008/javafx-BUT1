@@ -55,12 +55,11 @@ public class ControleurDemineur implements Initializable {
 
 
 	private void initGrille(Object userData) {
-    	this.modele=new ModeleDemineur(0, 0, 0);
-
-    	nbMarquesTextField.textProperty().bind(modele.nbMarquesProperty().asString());
-    	nbInconnuesTextField.textProperty().bind(modele.nbInconnuesProperty().asString());
     	
     	GridPane.clearConstraints(centerGridPane);
+    	centerGridPane.getChildren().clear();
+    	centerGridPane.getColumnConstraints().clear();
+    	centerGridPane.getRowConstraints().clear();
     	System.out.println(centerGridPane.getRowConstraints());
     	
     	int data[]=ModeleDemineur.parseUserData(userData.toString());
