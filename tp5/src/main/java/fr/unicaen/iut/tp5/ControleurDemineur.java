@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
@@ -21,6 +22,7 @@ public class ControleurDemineur implements Initializable {
 	private @FXML GridPane centerGridPane;
 	private @FXML ToggleGroup difficultyRadioMenuItem;
 	
+	private final BackgroundFill inconnu = new BackgroundFill(, null, null);
 	
     @java.lang.Override
     public void initialize(URL location, ResourceBundle resources) {
