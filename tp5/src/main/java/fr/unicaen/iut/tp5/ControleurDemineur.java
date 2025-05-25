@@ -7,12 +7,20 @@ import javafx.beans.InvalidationListener;
 import javafx.collections.MapChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
+import javafx.scene.text.TextAlignment;
 
 public class ControleurDemineur implements Initializable {
 
@@ -21,8 +29,13 @@ public class ControleurDemineur implements Initializable {
 	private @FXML TextField nbInconnuesTextField;
 	private @FXML GridPane centerGridPane;
 	private @FXML ToggleGroup difficultyRadioMenuItem;
+
+	private final BackgroundFill inconnu = new BackgroundFill(Color.AQUA, new CornerRadii(20), null);
+	private final BackgroundFill libre = new BackgroundFill(Color.LIGHTGRAY, null, null);
+	private final BackgroundFill echec = new BackgroundFill(Color.RED, null, null);
+	private final BackgroundFill marquée = new BackgroundFill(Color.LEMONCHIFFON, null, null);
+
 	
-	private final BackgroundFill inconnu = new BackgroundFill(, null, null);
 	
     @java.lang.Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -54,6 +67,16 @@ public class ControleurDemineur implements Initializable {
 	    	for (int j = 0; j < data[1]; j++) {
 	    	    RowConstraints lignes = new RowConstraints(32);
 	    	    centerGridPane.getRowConstraints().add(lignes);
+	    	    
+	    	    Label label = new Label();
+	    	    label.setPrefWidth(31);
+	    	    label.setPrefHeight(31);
+	    	    label.backgroundProperty().set(new Background(inconnu));
+	    	    label.setTextAlignment(TextAlignment.CENTER);
+	    	    label.textProperty().set("?");
+	    	    label.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+	    	    	if(event==)
+	    	    });
     	 	}
     	 }
     }
