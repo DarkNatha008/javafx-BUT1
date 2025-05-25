@@ -11,6 +11,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -54,29 +55,70 @@ public class ControleurDemineur implements Initializable {
 
 
 	private void initGrille(Object userData) {
+    	this.modele=new ModeleDemineur(0, 0, 0);
 
+    	nbMarquesTextField.textProperty().bind(modele.nbMarquesProperty().asString());
+    	nbInconnuesTextField.textProperty().bind(modele.nbInconnuesProperty().asString());
+    	
     	GridPane.clearConstraints(centerGridPane);
+    	System.out.println(centerGridPane.getRowConstraints());
+    	
     	int data[]=ModeleDemineur.parseUserData(userData.toString());
     	this.modele.setTaille(data[0], data[1], data[2]);
     	
     	
-    	for (int i = 0; i < data[0]; i++) {
+    	
+    	for (int i = 0; i < data[1]; i++) {
     		ColumnConstraints colonnes = new ColumnConstraints(32);
     	    centerGridPane.getColumnConstraints().add(colonnes);
-    	        
-	    	for (int j = 0; j < data[1]; j++) {
-	    	    RowConstraints lignes = new RowConstraints(32);
-	    	    centerGridPane.getRowConstraints().add(lignes);
+    	}  
+	    for (int j = 0; j < data[0]; j++) {
+	    	RowConstraints lignes = new RowConstraints(32);
+	    	centerGridPane.getRowConstraints().add(lignes);
+	    }
+	    
+	    for (int i = 0; i < data[0]; i++) {
+    	    for (int j = 0; j < data[1]; j++) {
+	    
+	    	    int j_ = j;
+	    	    int i_ = i;
 	    	    
 	    	    Label label = new Label();
 	    	    label.setPrefWidth(31);
 	    	    label.setPrefHeight(31);
 	    	    label.backgroundProperty().set(new Background(inconnu));
-	    	    label.setTextAlignment(TextAlignment.CENTER);
+	    	    label.alignmentProperty().setValue(Pos.CENTER);
 	    	    label.textProperty().set("?");
 	    	    label.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-	    	    	if(event==)
+	    	    	if(event.getButton()==MouseButton.PRIMARY && !(modele.estPerdu())) {
+	    	    		modele.revele(i_, j_);
+	    	    		if(modele.estPerdu()) {
+	    	    			label.textProperty().set(modele.getText(i_, j_));
+		    	    		label.backgroundProperty().set(new Background(echec));
+	    	    		} else {
+		    	    		label.textProperty().set(modele.getText(i_, j_));
+			    	    	label.backgroundProperty().set(new Background(libre));
+	    	    		}
+	    	    	} else if(event.getButton()==MouseButton.SECONDARY && (modele.estRevelee(i_, j_)==false) && !(modele.estPerdu())) {
+	    	    		
+	    	    		if(modele.estMarquee(i_, j_)) {
+	    	    			modele.marque(i_, j_);
+		    	    		label.textProperty().set(modele.getText(i_, j_));
+	    		    	    label.backgroundProperty().set(new Background(inconnu));
+	    	    			
+	    	    		} else {
+	    	    			modele.marque(i_, j_);
+		    	    		label.textProperty().set(modele.getText(i_, j_));
+		    	    		label.backgroundProperty().set(new Background(marquée));
+	    	    		}
+	    	    		
+	    	    	    
+	    	    	}
 	    	    });
+	    	    centerGridPane.add(label, j_, i_);
+	    	    
+	    	    
+	    	    
     	 	}
     	 }
     }
