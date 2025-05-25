@@ -27,8 +27,8 @@ public class ControleurDemineur implements Initializable {
 
     	this.modele=new ModeleDemineur(0, 0, 0);
     	
-    	difficultyRadioMenuItem.getProperties().addListener((InvalidationListener) change->{
-    			initGrille(difficultyRadioMenuItem.getUserData());
+    	difficultyRadioMenuItem.selectedToggleProperty().addListener(change->{
+    			initGrille(difficultyRadioMenuItem.getSelectedToggle().getUserData());
     		});
 
     	nbMarquesTextField.textProperty().bind(modele.nbMarquesProperty().asString());
@@ -41,7 +41,7 @@ public class ControleurDemineur implements Initializable {
 	private void initGrille(Object userData) {
 
     	GridPane.clearConstraints(centerGridPane);
-    	int data[]=ModeleDemineur.parseUserData(difficultyRadioMenuItem.getUserData().toString());
+    	int data[]=ModeleDemineur.parseUserData(userData.toString());
     	this.modele.setTaille(data[0], data[1], data[2]);
     	
     	
